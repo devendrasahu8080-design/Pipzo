@@ -287,5 +287,182 @@ alert('Copy failed. Please copy manually.');
 });
 }
 </script>
+  <!-- PIPZO AUTH SYSTEM -->
+<style>
+#pipzo-auth{
+position:fixed;
+inset:0;
+z-index:99999;
+background:#060B19;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+font-family:Arial,sans-serif;
+color:white;
+}
+.pipzo-box{
+width:100%;
+max-width:380px;
+background:#101A2D;
+padding:28px;
+border-radius:18px;
+border:1px solid #263653;
+}
+.pipzo-box h2{text-align:center;margin:0 0 8px}
+.pipzo-sub{text-align:center;color:#9BAAC2;font-size:13px;margin-bottom:25px}
+.pipzo-box input{
+width:100%;
+box-sizing:border-box;
+padding:14px;
+margin:8px 0;
+border-radius:9px;
+border:1px solid #34435E;
+background:#071020;
+color:white;
+font-size:15px;
+}
+.pipzo-box button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:9px;
+background:#19C783;
+color:#06140F;
+font-weight:bold;
+font-size:15px;
+}
+.pipzo-switch{
+text-align:center;
+font-size:13px;
+color:#AAB8CE;
+margin-top:20px;
+}
+.pipzo-switch span{
+color:#19C783;
+font-weight:bold;
+}
+#pipzo-message{
+font-size:13px;
+text-align:center;
+margin-top:15px;
+color:#19C783;
+}
+</style>
+
+<div id="pipzo-auth">
+ <div class="pipzo-box">
+  <h2 id="pipzo-title">Welcome to PIPZO</h2>
+  <div class="pipzo-sub">Sign in to access your dashboard</div>
+
+  <form id="pipzo-form">
+   <input id="pipzo-email" type="email"
+   placeholder="Email Address" required>
+
+   <input id="pipzo-password" type="password"
+   placeholder="Password (minimum 6 characters)"
+   minlength="6" required>
+
+   <button id="pipzo-submit" type="submit">Login</button>
+  </form>
+
+  <div class="pipzo-switch">
+   <span id="pipzo-toggle">Create New Account</span>
+  </div>
+
+  <div id="pipzo-message"></div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const pipzoClient = window.supabase.createClient(
+ 'https://ascstxxycmpjfbjavgkj.supabase.co',
+ 'sb_publishable_41FJ5upQFaeu_M5zfXYtpw_afSJ0Etl'
+);
+
+let pipzoSignupMode = false;
+
+const pipzoAuth = document.getElementById('pipzo-auth');
+const pipzoForm = document.getElementById('pipzo-form');
+const pipzoMessage = document.getElementById('pipzo-message');
+
+document.getElementById('pipzo-toggle').onclick = function(){
+ pipzoSignupMode = !pipzoSignupMode;
+
+ document.getElementById('pipzo-title').textContent =
+ pipzoSignupMode ? 'Create Account' : 'Welcome to PIPZO';
+
+ document.getElementById('pipzo-submit').textContent =
+ pipzoSignupMode ? 'Sign Up' : 'Login';
+
+ this.textContent =
+ pipzoSignupMode ? 'Already have an account? Login' : 'Create New Account';
+
+ pipzoMessage.textContent = '';
+};
+
+pipzoForm.addEventListener('submit', async function(e){
+ e.preventDefault();
+
+ const email = document.getElementById('pipzo-email').value.trim();
+ const password = document.getElementById('pipzo-password').value;
+
+ const submit = document.getElementById('pipzo-submit');
+ submit.disabled = true;
+ submit.textContent = 'Please wait...';
+ pipzoMessage.textContent = '';
+
+ try {
+  if(pipzoSignupMode){
+   const {data,error} = await pipzoClient.auth.signUp({
+    email:email,
+    password:password,
+    options:{
+     emailRedirectTo:'https://devendrasahu8080-design.github.io/Pipzo/'
+    }
+   });
+
+   if(error) throw error;
+
+   pipzoMessage.textContent = data.session
+    ? 'Account created successfully!'
+    : 'Account created! Please confirm your email.';
+  } else {
+   const {error} = await pipzoClient.auth.signInWithPassword({
+    email:email,
+    password:password
+   });
+
+   if(error) throw error;
+
+   pipzoMessage.textContent = 'Login successful!';
+  }
+ } catch(error){
+  pipzoMessage.textContent = error.message;
+ } finally {
+  submit.disabled = false;
+  submit.textContent = pipzoSignupMode ? 'Sign Up' : 'Login';
+ }
+});
+
+async function pipzoCheckLogin(){
+ const {data} = await pipzoClient.auth.getSession();
+
+ if(data.session){
+  pipzoAuth.style.display = 'none';
+ }
+}
+
+pipzoClient.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  pipzoAuth.style.display = 'none';
+ }
+});
+
+pipzoCheckLogin();
+</script>
 </body>
 </html>
