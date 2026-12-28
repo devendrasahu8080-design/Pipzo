@@ -79,6 +79,125 @@ h2{font-size:16px;margin:0;font-weight:700}
 .nav-btn.active{color:var(--green);background:rgba(0,230,118,.09)}
 .footer{text-align:center;color:#65738B;font-size:10px;padding:24px 0}
 @media(max-width:360px){.app{padding:0 13px}.hero-number{font-size:31px}}
+/* PIPZO LANDING PAGE */
+:root{scroll-behavior:smooth}
+.landing{display:none;background:#060B19;color:#fff;padding-bottom:35px}
+.landing.show{display:block}
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.land-logo{font-size:23px;font-weight:900}
+.land-logo span{color:#00E676}
+.land-menu{background:#0E172A;border:1px solid #1E2D4A;color:white;padding:10px 14px;border-radius:10px}
+.land-hero{text-align:center;padding:45px 0 30px}
+.land-hero h1{font-size:36px;line-height:1.2;font-weight:900;margin:15px 0}
+.land-hero h1 span{color:#00E676}
+.land-hero p,.land-muted{color:#8B9BB4;line-height:1.7}
+.land-btn{display:inline-block;background:#00E676;color:#06140F;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;border:0}
+.land-btn-outline{background:#0E172A;color:white;border:1px solid #263653;margin-left:7px}
+.land-pills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px 0}
+.land-pill,.land-card{background:#0E172A;border:1px solid #1E2D4A;border-radius:17px;padding:16px}
+.land-pill{color:#DCE6F5;font-size:12px}
+.land-section{padding:38px 0}
+.land-section h2{font-size:27px;line-height:1.3}
+.land-green{color:#00E676}
+.land-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.land-stat strong{display:block;font-size:24px;margin-top:10px}
+.land-label{font-size:10px;color:#8B9BB4;letter-spacing:1px}
+.land-card{margin:12px 0}
+.land-pairs{display:flex;gap:7px;overflow:auto;margin:18px 0}
+.land-pairs button{background:#101D32;color:#AAB8CE;border:1px solid #263653;border-radius:20px;padding:9px 13px}
+.land-pairs button.active{background:#00E676;color:#06140F}
+.land-step{display:flex;gap:14px;margin:22px 0}
+.land-number{background:#00E676;color:#06140F;border-radius:50%;min-width:32px;height:32px;display:grid;place-items:center;font-weight:900}
+.land-check{color:#00E676;margin-right:8px}
+.land-faq{width:100%;text-align:left;background:#0E172A;color:white;border:1px solid #1E2D4A;padding:17px;border-radius:13px;margin:6px 0}
+.land-answer{display:none;color:#8B9BB4;padding:12px;line-height:1.6}
+.land-faq.open+.land-answer{display:block}
+.land-footer{border-top:1px solid #1E2D4A;padding:25px 0;color:#8B9BB4;font-size:12px;line-height:1.8}
+@media(min-width:700px){
+.landing{padding:0 35px}
+.land-hero h1{font-size:58px}
+.land-pills{grid-template-columns:repeat(4,1fr)}
+.land-grid{grid-template-columns:repeat(4,1fr)}
+}
+/* PIPZO PREMIUM NEON DESIGN */
+.landing{
+background:
+radial-gradient(ellipse at 15% 5%,rgba(0,230,118,.16),transparent 38%),
+radial-gradient(ellipse at 90% 25%,rgba(0,140,255,.16),transparent 35%),
+#060B19 !important;
+}
+
+.land-hero{
+background:linear-gradient(145deg,#101F35,#0B1224 65%,#092A2B) !important;
+border:1px solid rgba(0,230,118,.35) !important;
+border-radius:24px !important;
+box-shadow:0 0 35px rgba(0,230,118,.12),0 15px 40px rgba(0,0,0,.35) !important;
+padding:28px 20px !important;
+}
+
+.land-hero h1{
+background:linear-gradient(90deg,#FFFFFF,#00E676,#35B6FF);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent !important;
+font-weight:800 !important;
+}
+
+.landing h2{
+color:#FFFFFF !important;
+}
+
+.landing .card,
+.land-grid>div,
+.land-pills>div{
+background:linear-gradient(145deg,#14243A,#0B1425) !important;
+border:1px solid #243B55 !important;
+border-radius:18px !important;
+box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.landing button,
+.land-btn{
+background:linear-gradient(100deg,#00E676,#00BFA5) !important;
+color:#04130D !important;
+border:0 !important;
+border-radius:12px !important;
+font-weight:800 !important;
+box-shadow:0 0 18px rgba(0,230,118,.22);
+}
+
+.land-pairs button{
+background:#14243A !important;
+color:#FFFFFF !important;
+border:1px solid #29415D !important;
+}
+
+.land-pairs button.active{
+background:linear-gradient(90deg,#00E676,#00BFA5) !important;
+color:#04130D !important;
+}
+
+.landing .muted,
+.land-answer{
+color:#A9BAD0 !important;
+}
+
+.land-number{
+box-shadow:0 0 15px rgba(0,230,118,.35);
+}
+
+.land-faq{
+background:linear-gradient(120deg,#14243A,#0B1425) !important;
+border:1px solid #29415D !important;
+}
+
+.land-footer{
+border-color:#29415D !important;
+}
+
+.landing button:active{
+transform:scale(.97);
+}
 </style>
 </head>
 <body>
@@ -97,7 +216,227 @@ h2{font-size:16px;margin:0;font-weight:700}
 <button onclick="alert('Risk calculator will be added in a future update.')">＋ &nbsp; Risk Calculator</button>
 </div>
 </header>
+<!-- PIPZO LANDING PAGE -->
+<div class="landing show" id="landingPage">
 
+<section class="land-hero">
+<div class="land-logo">PIP<span>ZO</span></div>
+
+<div class="land-muted">SMARTER TRADING STARTS HERE</div>
+
+<h1>Trade smarter with <span>PIPZO</span></h1>
+
+<p>High-probability price-action setups for Forex, Gold and Crypto. Clear signals, exact entries and disciplined risk management.</p>
+
+<div class="land-card">
+<div class="land-label">SAMPLE SIGNAL PREVIEW</div>
+<h2 class="land-green">XAUUSD · BUY</h2>
+<div class="land-grid">
+<div><span class="land-label">ENTRY</span><strong>2650.00</strong></div>
+<div><span class="land-label">STOP LOSS</span><strong>2640.00</strong></div>
+<div><span class="land-label">TAKE PROFIT</span><strong>2690.00</strong></div>
+<div><span class="land-label">RISK REWARD</span><strong class="land-green">1:4 RR</strong></div>
+</div>
+<div class="land-muted">Illustrative sample setup · Not a live signal</div>
+</div>
+
+<button class="land-btn" onclick="pipzoOpenDashboard()">Get Started Free →</button>
+<button class="land-btn land-btn-outline" onclick="document.getElementById('publicResults').scrollIntoView({behavior:'smooth'})">See Results</button>
+
+<div class="land-pills">
+<div class="land-pill">✓ Real-time Signals</div>
+<div class="land-pill">✓ Exact Entry, SL & TP</div>
+<div class="land-pill">✓ Risk Calculator</div>
+<div class="land-pill">✓ 100% Free to Start</div>
+</div>
+</section>
+
+<section class="land-section" id="publicResults">
+<div class="land-label">RESULTS JOURNAL</div>
+<h2>Every trade.<br><span class="land-green">Fully public.</span></h2>
+<p class="land-muted">Wins and losses tracked transparently. Nothing removed, nothing edited.</p>
+
+<div class="land-pairs">
+<button class="active" onclick="pipzoPair(this,'XAUUSD')">XAUUSD</button>
+<button onclick="pipzoPair(this,'BTCUSD')">BTCUSD</button>
+<button onclick="pipzoPair(this,'EURUSD')">EURUSD</button>
+<button onclick="pipzoPair(this,'GBPUSD')">GBPUSD</button>
+</div>
+
+<div class="land-grid">
+<div class="land-card land-stat"><span class="land-label">LAST 30 DAYS</span><strong class="land-green" id="pairReturn">+14.2%</strong></div>
+<div class="land-card land-stat"><span class="land-label">WIN RATE</span><strong id="pairWin">54.5%</strong></div>
+<div class="land-card land-stat"><span class="land-label">TOTAL TRADES</span><strong id="pairTrades">120</strong></div>
+<div class="land-card land-stat"><span class="land-label">AVG R:R</span><strong class="land-green">1:4 RR</strong></div>
+</div>
+
+<div class="land-card">
+<h3>Performance Overview</h3>
+<div style="height:9px;background:#263653;border-radius:10px;overflow:hidden">
+<div style="width:54.5%;height:100%;background:#00E676"></div>
+</div>
+<p class="land-muted">Illustrative statistics only. Live verified results will be displayed when available.</p>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">HOW IT WORKS</div>
+<h2>Start trading with PIPZO in minutes</h2>
+
+<div class="land-card">
+<div class="land-step"><div class="land-number">1</div><div><b>Create your free account</b><p class="land-muted">Sign up and explore past results.</p></div></div>
+<div class="land-step"><div class="land-number">2</div><div><b>Get clear trading signals</b><p class="land-muted">Receive Entry, SL, TP and Risk-to-Reward details.</p></div></div>
+<div class="land-step"><div class="land-number">3</div><div><b>Calculate your risk</b><p class="land-muted">Use the calculator and execute trades manually on your broker.</p></div></div>
+<div class="land-step"><div class="land-number">4</div><div><b>Track every result</b><p class="land-muted">Review wins, losses and performance transparently.</p></div></div>
+<button class="land-btn" style="width:100%" onclick="pipzoOpenDashboard()">Get Started Free →</button>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">BUILT FOR DISCIPLINE</div>
+<h2>Clear setups. <span class="land-green">Zero guesswork.</span></h2>
+
+<div class="land-card">
+<span class="land-label">01 · SIGNAL PUBLISHED</span>
+<h3>XAUUSD <span class="land-green">BUY</span></h3>
+<p class="land-muted">Entry: 2650.00</p>
+<p class="land-muted">SL: 2640.00</p>
+<p class="land-muted">TP: 2690.00</p>
+<b class="land-green">1:4 RR</b>
+</div>
+
+<div class="land-card">
+<span class="land-label">02 · RISK CALCULATED</span>
+<h3>Position Sizing</h3>
+<p class="land-muted">1% risk of $10,000</p>
+<strong class="land-green">0.10 Lots</strong>
+</div>
+
+<div class="land-card">
+<span class="land-label">03 · OUTCOME LOGGED</span>
+<h3>Closed at TP</h3>
+<strong class="land-green">+4.0R</strong>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">TRANSPARENT RESULTS</div>
+<h2>Verifiable Data.</h2>
+<div class="land-card">
+<p><span class="land-check">✓</span> Every Entry, SL and TP recorded</p>
+<p><span class="land-check">✓</span> Win rate and drawdown tracking</p>
+<p><span class="land-check">✓</span> Daily, weekly and monthly PnL</p>
+<p><span class="land-check">✓</span> Chart screenshots with setups</p>
+<button class="land-btn" onclick="pipzoOpenDashboard()">View Full Performance →</button>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">RECOMMENDED BROKERS</div>
+<h2>Trusted brokers, tested for low spreads</h2>
+<div class="land-card">
+<span class="land-green">● COMING SOON</span>
+<p class="land-muted">We are testing low-spread brokers for Gold, Forex and Crypto. Verified recommendations will be added soon.</p>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">PLANS</div>
+<h2>Start completely free.</h2>
+
+<div class="land-card" style="border-color:#00E676">
+<span class="land-green">NOW COMPLETELY FREE</span>
+<h3>FREE PLAN</h3>
+<div class="land-logo">$0 <span>/ forever</span></div>
+<p class="land-muted">Full access to PIPZO signals and tools while we grow.</p>
+<p>✓ Live market signals</p>
+<p>✓ Exact Entry, SL and TP</p>
+<p>✓ Setup chart screenshots</p>
+<p>✓ Performance Dashboard</p>
+<p>✓ Built-in Risk Calculator</p>
+<button class="land-btn" style="width:100%" onclick="pipzoOpenDashboard()">Get Started Free</button>
+</div>
+
+<div class="land-card">
+<span class="land-muted">COMING SOON</span>
+<h3>PRO PLAN</h3>
+<h2>Coming Soon</h2>
+<p class="land-muted">Advanced features for power traders.</p>
+<p>✓ Everything in Free</p>
+<p>✓ Telegram & Push Alerts</p>
+<p>✓ Advanced Analytics</p>
+<p>✓ Priority Support</p>
+<button class="upgrade" disabled>Coming Soon</button>
+</div>
+</section>
+
+<section class="land-section">
+<div class="land-label">FAQ</div>
+<h2>Frequently asked questions</h2>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Is PIPZO really free right now? ＋</button>
+<div class="land-answer">Yes. Core signals, results and risk calculator are free right now. Optional Pro features may launch later.</div>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Do you manage my account? ＋</button>
+<div class="land-answer">No. PIPZO is strictly a signals and tools platform. We never ask for your broker password or touch your funds. All trades are manual.</div>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Which markets do you cover? ＋</button>
+<div class="land-answer">EURUSD, XAUUSD (Gold), BTCUSD (Bitcoin) and GBPUSD.</div>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Can I use PIPZO with a prop firm? ＋</button>
+<div class="land-answer">Yes. The risk calculator includes a Prop Firm drawdown mode.</div>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Which broker should I use? ＋</button>
+<div class="land-answer">You can use any broker you prefer. Our recommended broker list is coming soon.</div>
+
+<button class="land-faq" onclick="this.classList.toggle('open')">Do you guarantee profits? ＋</button>
+<div class="land-answer">No. Trading involves risk. Past performance never guarantees future results.</div>
+</section>
+
+<section class="land-section">
+<div class="land-card" style="text-align:center;padding:30px 18px">
+<h2>Ready to trade with clarity?</h2>
+<p class="land-muted">Start your journey with PIPZO today.</p>
+<button class="land-btn" onclick="pipzoOpenDashboard()">Get Started Free →</button>
+</div>
+</section>
+
+<footer class="land-footer">
+<div class="land-logo">PIP<span>ZO</span></div>
+<p>Clear Signals. Disciplined Trading.</p>
+<p>Product · How it works · Results · Signals · Plans</p>
+<p>Account · Log in · Create account · FAQ</p>
+<p>Legal · Terms · Privacy · Risk Disclosure</p>
+<p>Trading Forex, Gold and Crypto involves a high level of risk. PIPZO provides educational trading signals and tools only and does not offer financial advice or account management.</p>
+</footer>
+
+</div>
+
+<script>
+function pipzoOpenDashboard(){
+document.getElementById('landingPage').classList.remove('show');
+document.querySelector('main#home').style.display='block';
+document.querySelector('main#home').classList.add('active');
+document.querySelector('.bottom-nav').style.display='grid';
+window.scrollTo(0,0);
+}
+
+function pipzoPair(btn,pair){
+document.querySelectorAll('.land-pairs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+
+const stats={
+XAUUSD:['+14.2%','54.5%','120'],
+BTCUSD:['+12.8%','52.0%','98'],
+EURUSD:['+9.6%','58.2%','86'],
+GBPUSD:['+11.4%','55.1%','105']
+};
+
+document.getElementById('pairReturn').textContent=stats[pair][0];
+document.getElementById('pairWin').textContent=stats[pair][1];
+document.getElementById('pairTrades').textContent=stats[pair][2];
+}
+</script>
 <main id="home" class="page active">
 <div class="row">
 <div><div class="muted small">YOUR TRADING DASHBOARD</div><h1>Welcome back, Trader</h1></div>
