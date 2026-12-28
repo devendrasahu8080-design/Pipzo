@@ -198,6 +198,9 @@ border-color:#29415D !important;
 .landing button:active{
 transform:scale(.97);
 }
+  .landing.show ~ .bottom-nav{
+display:none !important;
+  }
 </style>
 </head>
 <body>
@@ -213,6 +216,9 @@ transform:scale(.97);
 <button onclick="showPage('results')">▥ &nbsp; Results</button>
 <button onclick="showPage('signals')">◉ &nbsp; Signals</button>
 <button onclick="showPage('plan')">♛ &nbsp; Plan</button>
+  <button onclick="if(pipzoSignupMode) document.getElementById('pipzo-toggle').click(); document.getElementById('pipzo-auth').style.display='flex';">Login</button>
+
+<button onclick="if(!pipzoSignupMode) document.getElementById('pipzo-toggle').click(); document.getElementById('pipzo-auth').style.display='flex';">Sign Up</button>
 <button onclick="alert('Risk calculator will be added in a future update.')">＋ &nbsp; Risk Calculator</button>
 </div>
 </header>
