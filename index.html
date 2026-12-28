@@ -275,8 +275,11 @@ document.getElementById('rr').textContent=setup.rr;
 }
 function copySetup(){
 const pair=document.getElementById('signalPair').textContent;
-const text=`${pair} DEMO SETUP\nEntry: ${document.getElementById('entry').textConte.textContent
-};
+const text=`${pair} DEMO SETUP
+Entry: ${document.getElementById('entry').textContent}
+Stop Loss: ${document.getElementById('sl').textContent}
+Take Profit: ${document.getElementById('tp').textContent}
+Risk Reward: ${document.getElementById('rr').textContent}`;
 navigator.clipboard.writeText(text).then(()=>{
 alert('Setup copied!');
 }).catch(()=>{
