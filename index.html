@@ -414,11 +414,7 @@ transform:scale(.97);
 
 <script>
 function pipzoOpenDashboard(){
-document.getElementById('landingPage').classList.remove('show');
-document.querySelector('main#home').style.display='block';
-document.querySelector('main#home').classList.add('active');
-document.querySelector('.bottom-nav').style.display='grid';
-window.scrollTo(0,0);
+document.getElementById('pipzo-auth').style.display='flex';
 }
 
 function pipzoPair(btn,pair){
@@ -633,7 +629,7 @@ position:fixed;
 inset:0;
 z-index:99999;
 background:#060B19;
-display:flex;
+display:none;
 align-items:center;
 justify-content:center;
 padding:20px;
@@ -775,9 +771,10 @@ pipzoForm.addEventListener('submit', async function(e){
     password:password
    });
 
-   if(error) throw error;
+if(error) throw error;
 
    pipzoMessage.textContent = 'Login successful!';
+   pipzoEnterDashboard();
   }
  } catch(error){
   pipzoMessage.textContent = error.message;
@@ -787,17 +784,26 @@ pipzoForm.addEventListener('submit', async function(e){
  }
 });
 
+function pipzoEnterDashboard(){
+ document.getElementById('pipzo-auth').style.display='none';
+ document.getElementById('landingPage').classList.remove('show');
+ document.querySelector('main#home').style.display='block';
+ document.querySelector('main#home').classList.add('active');
+ document.querySelector('.bottom-nav').style.display='grid';
+ window.scrollTo(0,0);
+}
+
 async function pipzoCheckLogin(){
  const {data} = await pipzoClient.auth.getSession();
 
  if(data.session){
-  pipzoAuth.style.display = 'none';
+  pipzoEnterDashboard();
  }
 }
 
 pipzoClient.auth.onAuthStateChange((event,session)=>{
  if(session){
-  pipzoAuth.style.display = 'none';
+  pipzoEnterDashboard();
  }
 });
 
