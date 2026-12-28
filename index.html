@@ -275,4 +275,14 @@ document.getElementById('rr').textContent=setup.rr;
 }
 function copySetup(){
 const pair=document.getElementById('signalPair').textContent;
-const text=`${pair} DEMO SETUP\nEntry: ${document.getElementById('entry').textConte
+const text=`${pair} DEMO SETUP\nEntry: ${document.getElementById('entry').textConte.textContent
+};
+navigator.clipboard.writeText(text).then(()=>{
+alert('Setup copied!');
+}).catch(()=>{
+alert('Copy failed. Please copy manually.');
+});
+}
+</script>
+</body>
+</html>
