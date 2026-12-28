@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>PIPZO - Trading Signals</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#080d18;color:#f5f7ff;font-family:Arial,sans-serif}
+    header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a3b}
+    .logo{font-size:27px;font-weight:bold;color:#38e0a1}
+    nav a{color:#c4cede;text-decoration:none;margin-left:18px;font-size:14px}
+    .hero{text-align:center;padding:75px 20px 55px}
+    .hero h1{font-size:42px;margin:0 0 15px}
+    .hero h1 span{color:#38e0a1}
+    .hero p{color:#aab5c8;line-height:1.7}
+    .btn{display:inline-block;background:#38e0a1;color:#07120f;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+    .section{padding:25px 6% 55px}
+    .section h2{font-size:24px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+    .card{background:#111b2c;border:1px solid #253249;border-radius:13px;padding:20px}
+    .pair{font-size:20px;font-weight:bold}
+    .muted{color:#9eabc0;font-size:14px}
+    .buy{color:#38e0a1;font-weight:bold}
+    .sell{color:#ff727c;font-weight:bold}
+    footer{text-align:center;padding:25px;color:#8e9bb0;border-top:1px solid #202a3b;font-size:13px}
+    @media(max-width:500px){.hero h1{font-size:34px}nav a{margin-left:8px;font-size:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PIPZO</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#signals">Signals</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Trade Smarter with <span>PIPZO</span></h1>
+    <p>Trading signals, performance tracking and risk management.<br>
+    Your trading journey starts here.</p>
+    <a class="btn" href="#signals">Explore Signals</a>
+  </section>
+
+  <section class="section" id="signals">
+    <h2>Market Signals</h2>
+    <p class="muted">Sample signals — not live trading recommendations.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="pair">EURUSD</div>
+        <p class="buy">BUY</p>
+        <p class="muted">Status: Demo</p>
+      </div>
+      <div class="card">
+        <div class="pair">XAUUSD</div>
+        <p class="sell">SELL</p>
+        <p class="muted">Status: Demo</p>
+      </div>
+      <div class="card">
+        <div class="pair">BTCUSD</div>
+        <p class="buy">BUY</p>
+        <p class="muted">Status: Demo</p>
+      </div>
+      <div class="card">
+        <div class="pair">GBPUSD</div>
+        <p class="sell">SELL</p>
+        <p class="muted">Status: Demo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About PIPZO</h2>
+    <p class="muted">A trading signals platform with performance tracking,
+    risk calculator and an admin dashboard.</p>
+  </section>
+
+  <footer>© 2026 PIPZO. All rights reserved.</footer>
+</body>
+</html>
