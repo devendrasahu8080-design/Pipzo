@@ -8,148 +8,73 @@
 <title>PIPZO — Trading Dashboard</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root{
---bg:#060B19;--surface:#0E172A;--surface2:#111E35;
---border:#1E2D4A;--green:#00E676;--red:#FF4D6D;
---white:#FFF;--muted:#8B9BB4;
-}
+:root{--bg:#060B19;--surface:#0E172A;--surface2:#111E35;--border:#1E2D4A;--green:#00E676;--red:#FF4D6D;--white:#FFF;--muted:#8B9BB4}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--white);
-font-family:Inter,Arial,sans-serif;font-size:14px;padding-bottom:110px;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;font-size:14px;padding-bottom:110px}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 .app{max-width:480px;margin:auto;min-height:100vh;padding:0 18px}
-header{
-height:66px;display:flex;align-items:center;justify-content:space-between;
-position:sticky;top:0;z-index:10;background:rgba(6,11,25,.94);
-backdrop-filter:blur(15px);
-}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(6,11,25,.96);backdrop-filter:blur(15px)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:1px}
-.logo-img{
-width:36px;height:36px;border-radius:10px;object-fit:contain;
-}
-.menu-btn{
-background:var(--surface);border:1px solid var(--border);
-color:white;border-radius:12px;width:40px;height:40px;font-size:21px;
-}
-.menu-panel{
-display:none;position:absolute;right:0;top:58px;background:var(--surface);
-border:1px solid var(--border);padding:12px;border-radius:14px;width:190px;z-index:20;
-}
+.logo-img{width:36px;height:36px;border-radius:10px;object-fit:contain}
+.menu-btn{background:var(--surface);border:1px solid var(--border);color:white;border-radius:12px;width:40px;height:40px;font-size:21px}
+.menu-panel{display:none;position:absolute;right:0;top:58px;background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:14px;width:190px;z-index:20}
 .menu-panel.show{display:block}
-.menu-panel button{
-display:block;width:100%;text-align:left;background:none;border:0;
-color:white;padding:12px 8px;border-radius:8px;
-}
-.menu-panel button:hover{background:var(--surface2)}
+.menu-panel button{display:block;width:100%;text-align:left;background:none;border:0;color:white;padding:12px 8px;border-radius:8px}
 .page{display:none;padding-top:14px;animation:fade .2s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.muted{color:var(--muted)}
-.small{font-size:11px}
+.muted{color:var(--muted)}.small{font-size:11px}
 h1{font-size:23px;margin:5px 0 7px;letter-spacing:-.7px}
 h2{font-size:16px;margin:0;font-weight:700}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}
-.demo-badge{
-color:var(--green);background:rgba(0,230,118,.09);
-border:1px solid rgba(0,230,118,.22);
-padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;
-}
-.card{
-background:var(--surface);border:1px solid var(--border);
-border-radius:18px;padding:16px;margin-bottom:12px;
-}
-.hero{
-background:linear-gradient(140deg,#10263A,#0E172A 65%);
-border-color:#1B4050;padding:20px;
-}
+.demo-badge{color:var(--green);background:rgba(0,230,118,.09);border:1px solid rgba(0,230,118,.22);padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(140deg,#10263A,#0E172A 65%);border-color:#1B4050;padding:20px}
 .hero-number{font-size:36px;font-weight:800;letter-spacing:-1.5px;margin:13px 0 5px}
 .green{color:var(--green)}.red{color:var(--red)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat-box{background:var(--surface2);border-radius:13px;padding:13px}
 .stat-value{font-size:19px;font-weight:700;margin-top:7px}
-.chart-wrap{height:155px;margin-top:15px;position:relative}
+.chart-wrap{height:155px;margin-top:15px}
 .chart-wrap svg{width:100%;height:100%;overflow:visible}
 .filters{display:flex;gap:7px}
-.filter{
-border:1px solid var(--border);background:transparent;color:var(--muted);
-border-radius:8px;padding:7px 11px;font-size:10px;
-}
+.filter{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:8px;padding:7px 11px;font-size:10px}
 .filter.active{background:#EAF3FF;color:#0A1425;border-color:#EAF3FF;font-weight:700}
-.trade-row,.result-row{
-display:flex;align-items:center;justify-content:space-between;
-padding:13px 0;border-bottom:1px solid var(--border);
-}
+.trade-row,.result-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
 .trade-row:last-child,.result-row:last-child{border-bottom:0}
-.pair-icon{
-width:36px;height:36px;border-radius:11px;background:var(--surface2);
-display:grid;place-items:center;font-size:11px;font-weight:800;
-}
+.pair-icon{width:36px;height:36px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;font-size:11px;font-weight:800}
 .pair-info{flex:1;margin-left:10px}
 .pair-info strong{display:block;font-size:12px}
 .pair-info span{font-size:10px;color:var(--muted)}
-.side{
-font-size:10px;font-weight:700;padding:5px 8px;border-radius:7px;
-background:rgba(0,230,118,.1);color:var(--green);
-}
+.side{font-size:10px;font-weight:700;padding:5px 8px;border-radius:7px;background:rgba(0,230,118,.1);color:var(--green)}
 .side.sell{background:rgba(255,77,109,.1);color:var(--red)}
 .link{color:var(--green);font-size:11px;background:none;border:0}
 .pair-switch{display:flex;gap:7px;overflow:auto;padding-bottom:5px}
-.pair-switch button{
-white-space:nowrap;background:var(--surface);color:var(--muted);
-border:1px solid var(--border);padding:10px 13px;border-radius:10px;font-size:11px;
-}
+.pair-switch button{white-space:nowrap;background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:10px 13px;border-radius:10px;font-size:11px}
 .pair-switch button.active{border-color:var(--green);color:var(--green)}
 .signal-card{border-color:#23533E;background:linear-gradient(145deg,#10251F,#0E172A 65%)}
 .signal-title{font-size:25px;font-weight:800;margin:12px 0}
 .signal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
 .signal-cell{background:rgba(255,255,255,.035);padding:12px;border-radius:10px}
 .signal-cell strong{display:block;font-size:15px;margin-top:5px}
-.primary-btn{
-background:var(--green);color:#04140D;border:0;border-radius:11px;
-width:100%;padding:13px;font-weight:800;
-}
+.primary-btn{background:var(--green);color:#04140D;border:0;border-radius:11px;width:100%;padding:13px;font-weight:800}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}
-.day{
-aspect-ratio:1;border-radius:7px;background:var(--surface2);
-display:grid;place-items:center;font-size:10px;color:var(--muted);
-}
+.day{aspect-ratio:1;border-radius:7px;background:var(--surface2);display:grid;place-items:center;font-size:10px;color:var(--muted)}
 .day.win{background:rgba(0,230,118,.16);color:var(--green)}
 .day.loss{background:rgba(255,77,109,.16);color:var(--red)}
 .calendar-labels{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--muted);font-size:9px}
 .segment{display:flex;gap:6px;margin:14px 0}
-.segment button{
-flex:1;padding:9px 4px;background:var(--surface2);
-color:var(--muted);border:1px solid var(--border);border-radius:8px;font-size:10px;
-}
+.segment button{flex:1;padding:9px 4px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:8px;font-size:10px}
 .segment button.active{color:var(--green);border-color:var(--green)}
 .plan-card{text-align:center;padding:28px 20px}
 .plan-icon{font-size:36px;margin-bottom:12px}
 .plan-price{font-size:38px;font-weight:800;margin:18px 0 5px}
-.status{
-display:inline-block;border:1px solid var(--border);border-radius:20px;
-padding:8px 13px;color:var(--muted);font-size:11px;margin:14px 0 22px;
-}
-.upgrade{
-background:#273247;color:#9AA7BB;border:1px solid #34425B;
-width:100%;padding:13px;border-radius:11px;font-weight:700;
-}
-.bottom-nav{
-position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));
-left:50%;transform:translateX(-50%);width:min(450px,calc(100% - 28px));
-background:rgba(14,23,42,.91);backdrop-filter:blur(18px);
-border:1px solid #293A56;border-radius:22px;
-display:grid;grid-template-columns:repeat(4,1fr);
-padding:9px 7px;z-index:30;box-shadow:0 12px 40px #0008;
-}
-.nav-btn{
-border:0;background:transparent;color:var(--muted);
-display:flex;flex-direction:column;align-items:center;gap:5px;
-font-size:10px;padding:6px 2px;border-radius:14px;
-}
+.status{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:8px 13px;color:var(--muted);font-size:11px;margin:14px 0 22px}
+.upgrade{background:#273247;color:#9AA7BB;border:1px solid #34425B;width:100%;padding:13px;border-radius:11px;font-weight:700}
+.bottom-nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(450px,calc(100% - 28px));background:rgba(14,23,42,.95);backdrop-filter:blur(18px);border:1px solid #293A56;border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 7px;z-index:30;box-shadow:0 12px 40px #0008}
+.nav-btn{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;padding:6px 2px;border-radius:14px}
 .nav-btn .ico{font-size:19px;line-height:20px}
 .nav-btn.active{color:var(--green);background:rgba(0,230,118,.09)}
 .footer{text-align:center;color:#65738B;font-size:10px;padding:24px 0}
@@ -160,9 +85,7 @@ font-size:10px;padding:6px 2px;border-radius:14px;
 <div class="app">
 <header>
 <div class="brand">
-<img src="logo.png" alt="PIPZO Logo" class="logo-img"
-onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-<div class="logo-fallback" style="display:none;width:36px;height:36px;border-radius:10px;background:#00E676;color:#04140D;place-items:center;font-weight:900">P</div>
+<img src="logo.png" alt="PIPZO Logo" class="logo-img" onerror="this.style.display='none'">
 <span>PIPZO</span>
 </div>
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
@@ -190,28 +113,15 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 <div><div class="muted small">WIN RATE</div><strong class="green">68.4%</strong></div>
 </div>
 </div>
-<div class="section-head">
-<h2>Equity Curve</h2>
-<div class="filters">
-<button class="filter active" onclick="setFilter(this)">1M</button>
-<button class="filter" onclick="setFilter(this)">3M</button>
-<button class="filter" onclick="setFilter(this)">ALL</button>
-</div>
-</div>
+<div class="section-head"><h2>Equity Curve</h2><div class="filters">
+<button class="filter active" onclick="setFilter(this)">1M</button><button class="filter" onclick="setFilter(this)">3M</button><button class="filter" onclick="setFilter(this)">ALL</button>
+</div></div>
 <div class="card">
 <div class="row"><span class="muted small">ACCOUNT EQUITY</span><strong>$12,720</strong></div>
-<div class="chart-wrap">
-<svg viewBox="0 0 340 145" preserveAspectRatio="none">
-<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#00E676" stop-opacity=".25"/>
-<stop offset="100%" stop-color="#00E676" stop-opacity="0"/>
-</linearGradient></defs>
+<div class="chart-wrap"><svg viewBox="0 0 340 145" preserveAspectRatio="none">
 <path d="M0 118 H340 M0 78 H340 M0 38 H340" stroke="#26344A" stroke-dasharray="4 5" fill="none"/>
-<path d="M0 120 L28 105 L54 112 L83 78 L108 87 L137 66 L165 81 L195 51 L224 61 L251 35 L280 43 L310 17 L340 22 L340 145 L0 145Z" fill="url(#fill)"/>
-<path d="M0 120 L28 105 L54 112 L83 78 L108 87 L137 66 L165 81 L195 51 L224 61 L251 35 L280 43 L310 17 L340 22" fill="none" stroke="#00E676" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="340" cy="22" r="4" fill="#00E676"/>
-</svg>
-</div>
+<path d="M0 120 L28 105 L54 112 L83 78 L108 87 L137 66 L165 81 L195 51 L224 61 L251 35 L280 43 L310 17 L340 22" fill="none" stroke="#00E676" stroke-width="2.7" stroke-linecap="round"/>
+</svg></div>
 <div class="row muted small"><span>Past performance</span><span>Illustrative demo chart</span></div>
 </div>
 <div class="section-head"><h2>Open Trades</h2><button class="link" onclick="showPage('signals')">View signals →</button></div>
@@ -230,24 +140,12 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 </main>
 
 <main id="results" class="page">
-<div class="muted small">PERFORMANCE OVERVIEW</div><h1>Results</h1>
-<span class="demo-badge">DEMO STATISTICS</span>
+<div class="muted small">PERFORMANCE OVERVIEW</div><h1>Results</h1><span class="demo-badge">DEMO STATISTICS</span>
 <div class="card" style="margin-top:15px">
 <div class="row"><span class="muted small">TOTAL ACCOUNT RETURN</span><span class="green small">+27.2%</span></div>
-<div class="hero-number">$12,720</div>
-<div class="muted small">Illustrative starting balance: $10,000</div>
-<div class="chart-wrap">
-<svg viewBox="0 0 340 145" preserveAspectRatio="none">
-<path d="M0 120 H340 M0 75 H340 M0 30 H340" stroke="#26344A" stroke-dasharray="4 5"/>
-<path d="M0 120 L28 105 L54 112 L83 78 L108 87 L137 66 L165 81 L195 51 L224 61 L251 35 L280 43 L310 17 L340 22" fill="none" stroke="#00E676" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<div class="filters">
-<button class="filter active" onclick="setFilter(this)">1M</button>
-<button class="filter" onclick="setFilter(this)">3M</button>
-<button class="filter" onclick="setFilter(this)">YTD</button>
-<button class="filter" onclick="setFilter(this)">ALL</button>
-</div>
+<div class="hero-number">$12,720</div><div class="muted small">Illustrative starting balance: $10,000</div>
+<div class="chart-wrap"><svg viewBox="0 0 340 145" preserveAspectRatio="none"><path d="M0 120 H340 M0 75 H340 M0 30 H340" stroke="#26344A" stroke-dasharray="4 5"/><path d="M0 120 L28 105 L54 112 L83 78 L108 87 L137 66 L165 81 L195 51 L224 61 L251 35 L280 43 L310 17 L340 22" fill="none" stroke="#00E676" stroke-width="2.7"/></svg></div>
+<div class="filters"><button class="filter active" onclick="setFilter(this)">1M</button><button class="filter" onclick="setFilter(this)">3M</button><button class="filter" onclick="setFilter(this)">YTD</button><button class="filter" onclick="setFilter(this)">ALL</button></div>
 </div>
 <div class="stat-grid">
 <div class="card stat-box"><div class="muted small">WIN RATE</div><div class="stat-value green">68.4%</div></div>
@@ -258,9 +156,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 <div class="section-head"><h2>Monthly P&L</h2><span class="muted small">Sample calendar</span></div>
 <div class="card">
 <div class="row"><strong>December 2026</strong><span class="green small">+$840.00</span></div>
-<div class="calendar-labels" style="margin-top:16px">
-<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
-</div>
+<div class="calendar-labels" style="margin-top:16px"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
 <div class="calendar">
 <div class="day"></div><div class="day">1</div><div class="day win">2</div><div class="day">3</div><div class="day loss">4</div><div class="day">5</div><div class="day">6</div>
 <div class="day win">7</div><div class="day">8</div><div class="day loss">9</div><div class="day win">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
@@ -271,11 +167,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 <div class="row muted small" style="margin-top:14px"><span>■ Profit day</span><span>■ Loss day</span><span>■ No trade</span></div>
 </div>
 <div class="section-head"><h2>Performance Analysis</h2></div>
-<div class="segment">
-<button class="active" onclick="setSegment(this)">Daily</button>
-<button onclick="setSegment(this)">Weekly</button>
-<button onclick="setSegment(this)">Monthly</button>
-</div>
+<div class="segment"><button class="active" onclick="setSegment(this)">Daily</button><button onclick="setSegment(this)">Weekly</button><button onclick="setSegment(this)">Monthly</button></div>
 <div class="stat-grid">
 <div class="card stat-box"><div class="muted small">TOTAL RETURN</div><div class="stat-value green">+27.2%</div></div>
 <div class="card stat-box"><div class="muted small">MAX DRAWDOWN</div><div class="stat-value red">-8.4%</div></div>
@@ -285,8 +177,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 </main>
 
 <main id="signals" class="page">
-<div class="muted small">MARKET SETUPS</div><h1>Trading Signals</h1>
-<span class="demo-badge">● DEMO SIGNALS · NOT LIVE</span>
+<div class="muted small">MARKET SETUPS</div><h1>Trading Signals</h1><span class="demo-badge">● DEMO SIGNALS · NOT LIVE</span>
 <div class="section-head"><h2>Select Pair</h2></div>
 <div class="pair-switch" id="pairSwitch">
 <button class="active" onclick="selectPair(this,'XAUUSD')">● XAUUSD</button>
@@ -319,27 +210,20 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
 <main id="plan" class="page">
 <div class="muted small">YOUR MEMBERSHIP</div><h1>My Plan</h1>
 <div class="card plan-card" style="margin-top:18px">
-<div class="plan-icon">♛</div>
-<div class="muted small">CURRENT PLAN</div>
-<h1 style="font-size:27px">Free Plan</h1>
-<div class="plan-price">$0</div>
+<div class="plan-icon">♛</div><div class="muted small">CURRENT PLAN</div>
+<h1 style="font-size:27px">Free Plan</h1><div class="plan-price">$0</div>
 <div class="muted small">No payment required</div>
 <div class="status">No Active Subscription</div>
 <button class="upgrade" disabled>Upgrade Plan · Coming Soon</button>
-<p class="muted small" style="line-height:1.7;margin-top:20px">
-You're currently using the free version of PIPZO.
-Paid plans and subscriptions will be introduced in a future update.
-</p>
+<p class="muted small" style="line-height:1.7;margin-top:20px">You're currently using the free version of PIPZO. Paid plans and subscriptions will be introduced in a future update.</p>
 </div>
-<div class="card">
-<h2>Free Plan Features</h2>
+<div class="card"><h2>Free Plan Features</h2>
 <div class="trade-row"><span>Dashboard access</span><span class="green">✓</span></div>
 <div class="trade-row"><span>Demo signals</span><span class="green">✓</span></div>
 <div class="trade-row"><span>Performance overview</span><span class="green">✓</span></div>
 <div class="trade-row"><span>Premium features</span><span class="muted">Coming soon</span></div>
 </div>
 </main>
-
 <div class="footer">PIPZO © 2026 · Trading involves risk.</div>
 </div>
 
@@ -352,8 +236,10 @@ Paid plans and subscriptions will be introduced in a future update.
 
 <script>
 function showPage(page){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(page).classList.add('active');
+const pages=document.querySelectorAll('.page');
+pages.forEach(p=>p.classList.remove('active'));
+const target=document.getElementById(page);
+if(target) target.classList.add('active');
 document.querySelectorAll('.nav-btn').forEach(b=>{
 b.classList.toggle('active',b.dataset.page===page);
 });
@@ -372,4 +258,21 @@ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('acti
 btn.classList.add('active');
 }
 const setups={
-XAUUSD:{entry:'2,650.00',sl:'2,640.00',tp:'2,
+XAUUSD:{entry:'2,650.00',sl:'2,640.00',tp:'2,670.00',rr:'1 : 2'},
+BTCUSD:{entry:'96,500.00',sl:'96,000.00',tp:'97,500.00',rr:'1 : 2'},
+EURUSD:{entry:'1.05000',sl:'1.04900',tp:'1.05200',rr:'1 : 2'},
+GBPUSD:{entry:'1.26000',sl:'1.25900',tp:'1.26200',rr:'1 : 2'}
+};
+function selectPair(btn,pair){
+document.querySelectorAll('#pairSwitch button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const setup=setups[pair];
+document.getElementById('signalPair').textContent=pair;
+document.getElementById('entry').textContent=setup.entry;
+document.getElementById('sl').textContent=setup.sl;
+document.getElementById('tp').textContent=setup.tp;
+document.getElementById('rr').textContent=setup.rr;
+}
+function copySetup(){
+const pair=document.getElementById('signalPair').textContent;
+const text=`${pair} DEMO SETUP\nEntry: ${document.getElementById('entry').textConte
